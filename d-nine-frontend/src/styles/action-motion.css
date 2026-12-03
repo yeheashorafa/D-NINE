@@ -1,0 +1,20 @@
+.dn-video-action, .dn-mail-action { position:relative; isolation:isolate; overflow:hidden; --fly:1; }
+.dn-video-action:dir(rtl), .dn-mail-action:dir(rtl) { --fly:-1; }
+.dn-video-action::before { content:""; position:absolute; inset:0; z-index:-1; pointer-events:none; background:#68287c; clip-path:circle(0 at 1.75rem 50%); transition:clip-path .34s ease-out; }
+.dn-video-action:dir(rtl)::before { clip-path:circle(0 at calc(100% - 1.75rem) 50%); }
+.dn-video-action svg { transition:transform .25s ease-out; }
+@media (hover:hover) {
+  .dn-video-action:hover::before { clip-path:circle(155% at 1.75rem 50%); }
+  .dn-video-action:dir(rtl):hover::before { clip-path:circle(155% at calc(100% - 1.75rem) 50%); }
+  .dn-video-action:hover svg { transform:translateX(calc(2px * var(--fly))); }
+}
+.dn-video-action:is(:active,:focus-visible)::before { clip-path:circle(155% at 1.75rem 50%); }
+.dn-video-action:dir(rtl):is(:active,:focus-visible)::before { clip-path:circle(155% at calc(100% - 1.75rem) 50%); }
+.dn-mail-action:dir(rtl) svg { scale:-1 1; }
+.dn-mail-action[data-sending=true] svg { animation:dn-plane-flight .48s ease-in forwards; }
+@keyframes dn-plane-flight { to { translate:calc(42px * var(--fly)) -28px; opacity:0; } }
+@media (prefers-reduced-motion:reduce) {
+  .dn-video-action, .dn-mail-action, .dn-video-action::before, .dn-video-action svg { transition:none; }
+  .dn-video-action:hover svg { transform:none; }
+  .dn-mail-action[data-sending=true] svg { animation:none; }
+}
