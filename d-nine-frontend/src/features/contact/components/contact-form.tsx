@@ -1,5 +1,6 @@
 'use client';
 
+import '@/styles/action-motion.css';
 import React, { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -179,7 +180,9 @@ export const ContactForm: React.FC<ContactFormProps> = ({ categories, formTitle,
           <button
             type="submit"
             disabled={isSubmitting}
-            className="w-full py-4 rounded-2xl bg-gradient-brand text-white font-extrabold text-sm sm:text-base shadow-lg shadow-brand-purple/20 hover:opacity-95 transition-all flex items-center justify-center gap-2 active:scale-95 disabled:opacity-50"
+            aria-busy={isSubmitting}
+            data-sending={isSubmitting}
+            className="dn-mail-action w-full py-4 rounded-2xl bg-gradient-brand text-white font-extrabold text-sm sm:text-base shadow-lg shadow-brand-purple/20 hover:opacity-95 transition-all flex items-center justify-center gap-2 active:scale-95 disabled:opacity-50"
           >
             <Send className="w-4 h-4" />
             <span>{isSubmitting ? t('sending') : t('submitBtn')}</span>

@@ -1,5 +1,6 @@
 'use client';
 
+import '@/styles/action-motion.css';
 import React, { useRef, useState } from 'react';
 import Image from 'next/image';
 import { useLocale, useTranslations } from 'next-intl';
@@ -75,7 +76,7 @@ export const CreativeSnapshotSection: React.FC<CreativeSnapshotSectionProps> = (
                 <button
                   type="button"
                   onClick={() => setShowreelOpen(true)}
-                  className="inline-flex items-center gap-3 px-6 py-3.5 rounded-full bg-gradient-brand text-white font-extrabold text-sm sm:text-base shadow-lg shadow-brand-purple/25 hover:opacity-95 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-brand-cyan active:scale-95"
+                  className="dn-video-action inline-flex items-center gap-3 px-6 py-3.5 rounded-full bg-gradient-brand text-white font-extrabold text-sm sm:text-base shadow-lg shadow-brand-purple/25 hover:opacity-95 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-brand-cyan active:scale-95"
                 >
                   <div className="w-7 h-7 rounded-full bg-white/20 flex items-center justify-center">
                     <Play className="w-4 h-4 fill-current text-white" />
