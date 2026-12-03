@@ -1,20 +1,18 @@
-.dn-video-action, .dn-mail-action { position:relative; isolation:isolate; overflow:hidden; --fly:1; }
-.dn-video-action:dir(rtl), .dn-mail-action:dir(rtl) { --fly:-1; }
-.dn-video-action::before { content:""; position:absolute; inset:0; z-index:-1; pointer-events:none; background:#68287c; clip-path:circle(0 at 1.75rem 50%); transition:clip-path .34s ease-out; }
-.dn-video-action:dir(rtl)::before { clip-path:circle(0 at calc(100% - 1.75rem) 50%); }
-.dn-video-action svg { transition:transform .25s ease-out; }
-@media (hover:hover) {
-  .dn-video-action:hover::before { clip-path:circle(155% at 1.75rem 50%); }
-  .dn-video-action:dir(rtl):hover::before { clip-path:circle(155% at calc(100% - 1.75rem) 50%); }
-  .dn-video-action:hover svg { transform:translateX(calc(2px * var(--fly))); }
-}
-.dn-video-action:is(:active,:focus-visible)::before { clip-path:circle(155% at 1.75rem 50%); }
-.dn-video-action:dir(rtl):is(:active,:focus-visible)::before { clip-path:circle(155% at calc(100% - 1.75rem) 50%); }
-.dn-mail-action:dir(rtl) svg { scale:-1 1; }
-.dn-mail-action[data-sending=true] svg { animation:dn-plane-flight .48s ease-in forwards; }
-@keyframes dn-plane-flight { to { translate:calc(42px * var(--fly)) -28px; opacity:0; } }
+.dn-mail-action { min-height:3.25rem; margin-inline:auto; }
+.dn-mail-action[data-sending=true] { width:3.25rem; border-radius:50%; padding:0; opacity:1; animation:dn-fold .28s ease-out; }
+.dn-mail-action[data-sending=true] svg { display:none; }
+.dn-mail-action[data-sending=true] span { position:absolute; clip-path:inset(50%); width:1px; height:1px; overflow:hidden; }
+.dn-mail-action[data-sending=true]::after { content:""; width:20px; height:20px; border:2px solid #ffffff65; border-top-color:white; border-radius:50%; animation:dn-turn .8s linear infinite; }
+.dn-confirm svg { animation:dn-check .42s ease-out both; }
+.dn-reel-cue { position:absolute; top:50%; left:50%; pointer-events:none; display:grid; place-items:center; width:64px; height:64px; border-radius:50%; color:white; background:#602179db; animation:dn-project .62s ease-out both; }
+@keyframes dn-fold { from { width:100%; border-radius:1rem; } }
+@keyframes dn-turn { to { transform:rotate(360deg); } }
+@keyframes dn-check { from { opacity:0; transform:scale(.55); } 70% { transform:scale(1.1); } }
+@keyframes dn-project { from { opacity:1; transform:translate(-50%,-50%) scale(.7); } to { opacity:0; transform:translate(-50%,-50%) scale(1.5); } }
 @media (prefers-reduced-motion:reduce) {
-  .dn-video-action, .dn-mail-action, .dn-video-action::before, .dn-video-action svg { transition:none; }
-  .dn-video-action:hover svg { transform:none; }
-  .dn-mail-action[data-sending=true] svg { animation:none; }
+  .dn-mail-action,.dn-mail-action[data-sending=true],.dn-mail-action[data-sending=true]::after,.dn-confirm svg { animation:none; transition:none; }
+  .dn-reel-cue { display:none; }
+  .dn-mail-action[data-sending=true] { width:100%; }
+  .dn-mail-action[data-sending=true] span { position:static; clip-path:none; width:auto; height:auto; }
+  .dn-mail-action[data-sending=true]::after { display:none; }
 }

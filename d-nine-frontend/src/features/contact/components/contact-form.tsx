@@ -76,7 +76,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({ categories, formTitle,
       <h2 className="text-2xl font-bold text-foreground mb-6">{formTitle || t('formTitle')}</h2>
 
       {isSubmitted ? (
-        <div className="py-12 text-center space-y-4">
+        <div role="status" className="dn-confirm py-12 text-center space-y-4">
           <div className="w-14 h-14 rounded-full bg-brand-cyan/10 text-brand-cyan mx-auto flex items-center justify-center">
             <CheckCircle2 className="w-8 h-8" />
           </div>
