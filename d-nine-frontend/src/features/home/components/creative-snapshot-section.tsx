@@ -36,6 +36,7 @@ export const CreativeSnapshotSection: React.FC<CreativeSnapshotSectionProps> = (
   const t = useTranslations('home.creativeSnapshot');
   const [showreelOpen, setShowreelOpen] = useState(false);
   const videoRef = useRef<HTMLVideoElement | null>(null);
+  const [playCue, setPlayCue] = useState(0);
 
   const closeShowreel = () => {
     const video = videoRef.current;
@@ -180,11 +181,13 @@ export const CreativeSnapshotSection: React.FC<CreativeSnapshotSectionProps> = (
             poster={data?.videoThumbnail || '/media/video/showreel-poster.jpg'}
             controls
             autoPlay
+            onPlay={() => setPlayCue(n => n + 1)}
             playsInline
             className="h-full w-full object-contain"
           >
             Your browser does not support the video tag.
           </video>
+          {playCue > 0 && <span key={playCue} aria-hidden="true" className="dn-reel-cue" onAnimationEnd={() => setPlayCue(0)}><Play size={26} fill="currentColor" /></span>}
         </div>
       </Modal>
     </section>
